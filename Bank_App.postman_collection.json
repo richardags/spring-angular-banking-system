@@ -1,0 +1,322 @@
+{
+	"info": {
+		"_postman_id": "b8f23e9d-4b3b-4f3f-9e1d-8b5f7b7e3b1a",
+		"name": "Bank App",
+		"description": "Banking Application API Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Clients",
+			"item": [
+				{
+					"name": "Create Client",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe\",\n    \"gender\": \"M\",\n    \"age\": 30,\n    \"identification\": \"123456789\",\n    \"address\": \"123 Main St\",\n    \"phone\": \"555-0123\",\n    \"password\": \"secret123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/clients",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clients"]
+						},
+						"description": "Creates a new client"
+					}
+				},
+				{
+					"name": "Get All Clients",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/clients",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clients"]
+						}
+					}
+				},
+				{
+					"name": "Get Client by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/clients/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clients", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Client",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe Updated\",\n    \"gender\": \"M\",\n    \"age\": 31,\n    \"identification\": \"123456789\",\n    \"address\": \"456 Oak St\",\n    \"phone\": \"555-4567\",\n    \"password\": \"secret123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/clients/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clients", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Client",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/api/clients/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clients", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Client Status",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/clients/1/status",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clients", "1", "status"]
+						}
+					}
+				},
+				{
+					"name": "Get Client Account Statement",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/clients/1/statement?startDate=2025-01-01&endDate=2025-12-31&accountNumber=123456789",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "clients", "1", "statement"],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2025-01-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-31"
+								},
+								{
+									"key": "accountNumber",
+									"value": "123456789"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Accounts",
+			"item": [
+				{
+					"name": "Create Account",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"accountNumber\": \"123456789\",\n    \"accountType\": \"SAVINGS\",\n    \"initialBalance\": 1000.00,\n    \"clientId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts"]
+						}
+					}
+				},
+				{
+					"name": "Get All Accounts",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts"]
+						}
+					}
+				},
+				{
+					"name": "Get Account by Number",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts/123456789",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts", "123456789"]
+						}
+					}
+				},
+				{
+					"name": "Get Accounts by Client",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts/client/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts", "client", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Account",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"accountType\": \"CURRENT\",\n    \"status\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts/123456789",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts", "123456789"]
+						}
+					}
+				},
+				{
+					"name": "Update Account Status",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts/123456789/status",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts", "123456789", "status"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Movements",
+			"item": [
+				{
+					"name": "Create Movement",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"accountNumber\": \"123456789\",\n    \"amount\": 500.00\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/movements",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "movements"]
+						},
+						"description": "Create a new movement (positive amount for credit, negative for debit)"
+					}
+				},
+				{
+					"name": "Get Movements",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/movements?accountNumber=123456789&startDate=2025-01-01T00:00:00&endDate=2025-12-31T23:59:59",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "movements"],
+							"query": [
+								{
+									"key": "accountNumber",
+									"value": "123456789"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-01-01T00:00:00"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-31T23:59:59"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Generate Movement Report",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/movements/report?accountNumber=123456789&startDate=2025-01-01T00:00:00&endDate=2025-12-31T23:59:59",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "movements", "report"],
+							"query": [
+								{
+									"key": "accountNumber",
+									"value": "123456789"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-01-01T00:00:00"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-31T23:59:59"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost",
+			"type": "string"
+		}
+	]
+}
